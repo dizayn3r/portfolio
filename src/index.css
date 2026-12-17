@@ -6,6 +6,12 @@
         --navbar-height: 4rem;
     }
 
+    html,
+    body {
+        /* Slide-in animations start off to the side; don't let them widen the page on phones. */
+        overflow-x: clip;
+    }
+
     html {
         scroll-behavior: smooth;
         scroll-padding-top: 5rem;

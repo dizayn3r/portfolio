@@ -14,7 +14,7 @@ export default function Contact() {
     const handleSubmit = (e) => {
         e.preventDefault();
         const body = `${form.message}\n\nFrom: ${form.name} <${form.email}>`;
-        window.open(`mailto:skantin@sknt.in?subject=Portfolio Contact&body=${encodeURIComponent(body)}`);
+        window.location.href = `mailto:skantin@sknt.in?subject=${encodeURIComponent("Portfolio Contact")}&body=${encodeURIComponent(body)}`;
         setSent(true);
         setTimeout(() => { setSent(false); setForm({ name: "", email: "", message: "" }); }, 4000);
     };
@@ -45,25 +45,25 @@ export default function Contact() {
                         className="bg-white dark:bg-[#1a1a2e] border border-gray-200 dark:border-white/8 rounded-2xl p-8 space-y-5"
                     >
                         <div>
-                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Name *</label>
+                            <label htmlFor="contact-name" className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Name *</label>
                             <input
-                                name="name" type="text" value={form.name}
+                                id="contact-name" name="name" type="text" autoComplete="name" value={form.name}
                                 onChange={handleChange} required placeholder="Your name"
                                 className="w-full bg-gray-50 dark:bg-white/4 border border-gray-200 dark:border-white/8 rounded-xl px-4 py-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all duration-200"
                             />
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Email *</label>
+                            <label htmlFor="contact-email" className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Email *</label>
                             <input
-                                name="email" type="email" value={form.email}
+                                id="contact-email" name="email" type="email" autoComplete="email" value={form.email}
                                 onChange={handleChange} required placeholder="your@email.com"
                                 className="w-full bg-gray-50 dark:bg-white/4 border border-gray-200 dark:border-white/8 rounded-xl px-4 py-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all duration-200"
                             />
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Message *</label>
+                            <label htmlFor="contact-message" className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Message *</label>
                             <textarea
-                                name="message" value={form.message} onChange={handleChange}
+                                id="contact-message" name="message" value={form.message} onChange={handleChange}
                                 required rows={5} placeholder="Tell me about your project or opportunity..."
                                 className="w-full bg-gray-50 dark:bg-white/4 border border-gray-200 dark:border-white/8 rounded-xl px-4 py-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all duration-200 resize-none"
                             />
@@ -72,7 +72,7 @@ export default function Contact() {
                             type="submit"
                             className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-blue-600/20"
                         >
-                            {sent ? "Message sent! ✓" : (<>Send Message <span className="text-lg">→</span></>)}
+                            {sent ? "Opening your email app…" : (<>Send Message <span className="text-lg">→</span></>)}
                         </button>
                     </motion.form>
 

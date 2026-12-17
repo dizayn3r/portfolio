@@ -38,7 +38,7 @@ export default function Projects() {
             name: "Enigmatos",
             description: "Fleet management architecture. Converted the project from JavaScript to TypeScript and managed Nginx server.",
             thumbnail: "/sample.jpg",
-            technologies: ["React Js", "TypeScript", "SocketIO", "Nginx", "AWS EC2", "Linux", "Material UI", "Redux"],
+            technologies: ["React JS", "TypeScript", "SocketIO", "Nginx", "AWS EC2", "Linux", "Material UI", "Redux"],
             frameworks: ["Flutter", "React JS", "Python", "AWS EC2", "Firebase"],
             liveLink: "https://www.enigmatos.com/",
             githubRepo: "",
@@ -50,13 +50,13 @@ export default function Projects() {
             technologies: ["React Hooks", "REST APIs", "React Router", "Material UI", "Netlify"],
             frameworks: ["React JS", "Express JS", "MongoDB"],
             liveLink: "https://sknt.in",
-            githubRepo: "https://github.com/",
+            githubRepo: "",
         },
         {
             name: "Tasks Report",
             description: "Intuitive platform simplifying daily tasks reporting — team members can log tasks, outline future plans, and request assistance within a single interface.",
             thumbnail: "/tasks_report.webp",
-            technologies: ["React JS", "KeyClock", "AWS S3", "MongoDB", "Python", "Fast API", "Figma"],
+            technologies: ["React JS", "Keycloak", "AWS S3", "MongoDB", "Python", "Fast API", "Figma"],
             frameworks: ["React JS", "Express JS", "AWS S3", "MongoDB", "Figma"],
             liveLink: "https://tasksreport.com/",
             githubRepo: "",
@@ -75,18 +75,18 @@ export default function Projects() {
             description: "Facilitated temple management by tracking devotees, handling orders via WooCommerce, and integrating 2C2P payment gateway.",
             thumbnail: "/sample.jpg",
             technologies: ["Flutter", "Payment Gateway", "REST APIs", "Figma"],
-            frameworks: ["Flutter", "Sprint Boot", "AWS EC2", "MySQL", "Figma"],
+            frameworks: ["Flutter", "Spring Boot", "AWS EC2", "MySQL", "Figma"],
             liveLink: "https://sknt.in",
-            githubRepo: "https://github.com/",
+            githubRepo: "",
         },
         {
             name: "Eatery Experts",
             description: "B2B e-commerce platform connecting distributors and suppliers. Integrated Auth0 authentication, WooCommerce order management, and REST APIs.",
             thumbnail: "/sample.jpg",
             technologies: ["Flutter", "REST APIs", "Auth0", "Payment Gateway", "Provider"],
-            frameworks: ["Flutter", "Sprint Boot", "AWS EC2", "MySQL", "Figma"],
+            frameworks: ["Flutter", "Spring Boot", "AWS EC2", "MySQL", "Figma"],
             liveLink: "https://sknt.in",
-            githubRepo: "https://github.com/",
+            githubRepo: "",
         },
         {
             name: "Weather App",
@@ -95,11 +95,19 @@ export default function Projects() {
             technologies: ["React", "Tailwind CSS", "OpenWeatherMap API", "Responsive Design"],
             frameworks: ["React JS", "Figma"],
             liveLink: "https://sknt.in",
-            githubRepo: "https://github.com/",
+            githubRepo: "",
         },
     ];
 
     useEffect(() => { setProfessionalProjects(projects.length); }, []);
+
+    // Close the detail modal with Escape.
+    useEffect(() => {
+        if (!selectedProject) return;
+        const onKey = (e) => { if (e.key === "Escape") setSelectedProject(null); };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [selectedProject]);
 
     const allFrameworks = ["All", ...new Set(projects.flatMap((p) => p.frameworks))];
 
@@ -136,6 +144,7 @@ export default function Projects() {
                 <div className="flex items-center gap-3 mb-10">
                     <button
                         onClick={() => scrollFilters("left")}
+                        aria-label="Scroll filters left"
                         className="p-2 card-base hover:border-blue-200 dark:hover:border-blue-500/20 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all flex-shrink-0"
                     >
                         <ChevronLeft size={18} />
@@ -159,6 +168,7 @@ export default function Projects() {
 
                     <button
                         onClick={() => scrollFilters("right")}
+                        aria-label="Scroll filters right"
                         className="p-2 card-base hover:border-blue-200 dark:hover:border-blue-500/20 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all flex-shrink-0"
                     >
                         <ChevronRight size={18} />
@@ -180,7 +190,15 @@ export default function Projects() {
                 >
                     <AnimatePresence mode="popLayout">
                         {visible.map((project, i) => (
-                            <motion.div key={project.name} variants={cardV} layout>
+                            <motion.div
+                                key={project.name}
+                                variants={cardV}
+                                layout
+                                // Each card animates itself, so cards added by "View more" or a filter appear too.
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.1 }}
+                            >
                                 <ProjectCard project={project} onClick={() => setSelectedProject(project)} />
                             </motion.div>
                         ))}
@@ -210,6 +228,9 @@ export default function Projects() {
                         className="fixed inset-0 z-50 flex items-center justify-center p-4"
                         style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(8px)" }}
                         onClick={() => setSelectedProject(null)}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={selectedProject.name}
                     >
                         <motion.div
                             initial={{ opacity: 0, scale: 0.92, y: 20 }}
@@ -228,6 +249,7 @@ export default function Projects() {
                                 />
                                 <button
                                     onClick={() => setSelectedProject(null)}
+                                    aria-label="Close"
                                     className="absolute top-3 right-3 p-1.5 bg-black/50 hover:bg-black/70 text-white rounded-full transition-colors"
                                 >
                                     <X size={16} />

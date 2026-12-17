@@ -6,6 +6,10 @@ export default function ProjectCard({ project, onClick }) {
         <motion.div
             whileHover={{ y: -4, transition: { duration: 0.2 } }}
             onClick={onClick}
+            role="button"
+            tabIndex={0}
+            aria-label={`${project.name}: view details`}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}
             className="card-base overflow-hidden flex flex-col cursor-pointer group hover:border-blue-200 dark:hover:border-blue-500/20 hover:shadow-md transition-all duration-200"
         >
             {/* Thumbnail */}
@@ -25,6 +29,7 @@ export default function ProjectCard({ project, onClick }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
+                            aria-label={`${project.name} live site`}
                             className="p-1.5 bg-white/90 dark:bg-black/80 rounded-lg text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         >
                             <ExternalLink size={14} />
@@ -36,6 +41,7 @@ export default function ProjectCard({ project, onClick }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
+                            aria-label={`${project.name} on GitHub`}
                             className="p-1.5 bg-white/90 dark:bg-black/80 rounded-lg text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         >
                             <Github size={14} />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { GraduationCap, X, ExternalLink, CheckCircle, Shield } from "lucide-react";
 
@@ -77,6 +77,14 @@ const modalV = { hidden: { opacity: 0, scale: 0.93, y: 16 }, visible: { opacity:
 export default function Education() {
     const [selected, setSelected] = useState(null);
 
+    // Close the detail modal with Escape.
+    useEffect(() => {
+        if (!selected) return;
+        const onKey = (e) => { if (e.key === "Escape") setSelected(null); };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [selected]);
+
     return (
         <section id="education" className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0f0f17]">
             <div className="max-w-6xl mx-auto">
@@ -152,6 +160,10 @@ export default function Education() {
                             key={i}
                             variants={cardV}
                             onClick={() => setSelected(cert)}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`${cert.name}: view details`}
+                            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelected(cert); } }}
                             className="group bg-white dark:bg-[#1a1a2e] border border-gray-200 dark:border-white/8 rounded-2xl overflow-hidden cursor-pointer hover:border-blue-300 dark:hover:border-blue-500/30 hover:shadow-lg transition-all duration-200"
                         >
                             {/* Top bar */}
@@ -202,6 +214,9 @@ export default function Education() {
                         className="fixed inset-0 z-50 flex items-center justify-center p-4"
                         style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(8px)" }}
                         onClick={() => setSelected(null)}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={selected.name}
                     >
                         <motion.div
                             variants={modalV}
@@ -219,6 +234,7 @@ export default function Education() {
                                 </div>
                                 <button
                                     onClick={() => setSelected(null)}
+                                    aria-label="Close"
                                     className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/8 text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors"
                                 >
                                     <X size={16} />

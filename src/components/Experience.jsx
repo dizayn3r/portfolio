@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { Briefcase, MapPin, Calendar, ChevronRight } from "lucide-react";
+import { getDateDiff } from "../helpers/DateUtils";
 
 const experiences = [
     {
         company: "Applore Technologies · JK Tyre & Industries",
         roles: [
-            { title: "Technical Lead / Team Lead", badge: "Current", period: "Jul 2025 – Present",    duration: "9 months"   },
+            { title: "Technical Lead / Team Lead", badge: "Current", period: "Jul 2025 – Present",    duration: getDateDiff("2025-07-01") },
             { title: "SDE2 – Flutter Developer",   badge: null,      period: "Jun 2024 – Jun 2025",   duration: "1 yr 1 mo"  },
         ],
         location: "Noida / Delhi, India",
