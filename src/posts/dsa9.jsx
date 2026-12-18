@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 9. Content only: the title, date and other details are in ./index.js.
 import { GraphPatternsDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part9";
+import moreSolutions from "./dsaSolutions/part9";
 
 const islands = `# 200. Number of Islands: DFS flood fill on a grid.
 def num_islands(grid):
@@ -129,6 +131,21 @@ def ladder_length(begin, end, words):
                     queue.append((nxt, steps + 1))
     return 0`;
 
+const solutions = {
+    ...moreSolutions,
+    200: { time: "O(m * n)", space: "O(m * n)", code: islands },
+    133: { time: "O(V + E)", space: "O(V)", code: clone },
+    994: { time: "O(m * n)", space: "O(m * n)", code: oranges },
+    207: { time: "O(V + E)", space: "O(V + E)", code: `${topo}
+
+# 207 only asks whether every course can be finished:
+def can_finish(num_courses, prerequisites):
+    return len(find_order(num_courses, prerequisites)) == num_courses` },
+    210: { time: "O(V + E)", space: "O(V + E)", code: topo },
+    684: { time: "O(n log n)", space: "O(n)", code: unionFind },
+    127: { time: "O(n * L^2)", space: "O(n * L^2)", code: wordLadder },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "Graph problems often don't say \"graph\". A grid, a list of prerequisites, a set of words that differ by one letter or a list of accounts with shared emails are all graphs. Once you see the nodes and edges, four tools cover almost everything: DFS, BFS, topological sort and union find." },
@@ -158,8 +175,8 @@ const post = {
         { type: "code", lang: "python", code: unionFind },
         { type: "p", text: "Number of Provinces, Accounts Merge and Graph Valid Tree (n − 1 edges, no redundant one) are all direct uses." },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["200. Number of Islands", "Medium", "Flood fill each new island"],
             ["695. Max Area of Island", "Medium", "Flood fill returns a size"],
             ["133. Clone Graph", "Medium", "Map old → copy before recursing"],

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0f17"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.05"/></pattern>
+  </defs>
+  <rect width="1000" height="420" fill="url(#bg)"/>
+  <rect width="1000" height="420" fill="url(#grid)"/>
+  <text x="60" y="115.19999999999999" fill="#818cf8" font-size="16" font-weight="700" letter-spacing="3">BACKEND ESSENTIALS · PART 7</text>
+  <text x="60" y="173.2" fill="#ffffff" font-size="44" font-weight="800">Integrating a Payment</text>
+  <text x="60" y="226" fill="#ffffff" font-size="44" font-weight="800">Gateway Without Losing</text>
+  <text x="60" y="278.79999999999995" fill="#ffffff" font-size="44" font-weight="800">Money or Sleep</text>
+  <rect x="710" y="110" width="200" height="200" rx="28" fill="#f3f4f6"/><g transform="translate(754 154) scale(4.666666666666667)" fill="none" stroke="#374151" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></g>
+</svg>

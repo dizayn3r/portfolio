@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 10. Content only: the title, date and other details are in ./index.js.
 import { DijkstraDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part10";
+import moreSolutions from "./dsaSolutions/part10";
 
 const dijkstra = `# 743. Network Delay Time: Dijkstra with a min-heap.
 import heapq
@@ -109,6 +111,14 @@ def zero_one_bfs(graph, start, n):
                     dq.append(v)
     return dist`;
 
+const solutions = {
+    ...moreSolutions,
+    743: { time: "O(E log E)", space: "O(V + E)", code: dijkstra },
+    1631: { time: "O(m * n * log(m * n))", space: "O(m * n)", code: effort },
+    787: { time: "O(k * E)", space: "O(V)", code: bellman },
+    1584: { time: "O(n^2 log n)", space: "O(n^2)", code: prim },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "When edges have costs (travel time, price, effort), plain BFS no longer finds the shortest path, because fewer edges doesn't mean cheaper. This post covers the weighted-graph algorithms that come up in interviews: Dijkstra, Bellman-Ford, 0-1 BFS and minimum spanning trees." },
@@ -144,17 +154,17 @@ const post = {
             ["Connect everything cheaply", "Prim or Kruskal", "O(E log V)"],
         ] },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["743. Network Delay Time", "Medium", "Dijkstra, max of distances"],
             ["1631. Path With Minimum Effort", "Medium", "Dijkstra on max step"],
             ["1514. Path with Maximum Probability", "Medium", "Dijkstra with a max-heap"],
             ["787. Cheapest Flights Within K Stops", "Medium", "Bellman-Ford, k + 1 rounds"],
             ["1584. Min Cost to Connect All Points", "Medium", "Prim's MST"],
             ["1135. Connecting Cities With Minimum Cost", "Medium", "Kruskal's MST"],
-            ["1334. City With Smallest Number of Neighbors", "Medium", "Floyd–Warshall"],
+            ["1334. City With Smallest Number of Neighbors", "Medium", "Floyd–Warshall", "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance"],
             ["778. Swim in Rising Water", "Hard", "Dijkstra on max height"],
-            ["1368. Min Cost to Make a Valid Path", "Hard", "0-1 BFS"],
+            ["1368. Min Cost to Make a Valid Path", "Hard", "0-1 BFS", "minimum-cost-to-make-at-least-one-valid-path-in-a-grid"],
             ["332. Reconstruct Itinerary", "Hard", "Eulerian path (Hierholzer)"],
         ] },
         { type: "p", text: "Next: backtracking and tries, for generating every combination and searching words on a board." },

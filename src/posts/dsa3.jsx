@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 3. Content only: the title, date and other details are in ./index.js.
 import { SlidingWindowDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part3";
+import moreSolutions from "./dsaSolutions/part3";
 
 const template = `# Variable-size window template
 def longest_valid_window(s):
@@ -85,6 +87,15 @@ def subarrays_with_k_distinct(nums, k):
         return total
     return at_most(k) - at_most(k - 1)`;
 
+const solutions = {
+    ...moreSolutions,
+    643: { time: "O(n)", space: "O(1)", code: fixed },
+    3: { time: "O(n)", space: "O(alphabet)", code: noRepeat },
+    424: { time: "O(n)", space: "O(alphabet)", code: replacement },
+    76: { time: "O(m + n)", space: "O(alphabet)", code: minWindow },
+    992: { time: "O(n)", space: "O(k)", code: atMost },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "Whenever a problem asks for the longest, shortest or count of contiguous subarrays or substrings that satisfy a condition, think sliding window. Instead of checking every one of the O(n^2) windows, you grow the window on the right and shrink it on the left, touching each element at most twice." },
@@ -114,8 +125,8 @@ const post = {
         { type: "p", text: "\"Exactly K\" is hard to maintain directly. \"At most K\" is easy, and the difference of two at-most counts gives exactly K:" },
         { type: "code", lang: "python", code: atMost },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["121. Best Time to Buy and Sell Stock", "Easy", "Track the lowest price so far"],
             ["643. Maximum Average Subarray I", "Easy", "Fixed window"],
             ["3. Longest Substring Without Repeating Characters", "Medium", "Jump left past the duplicate"],

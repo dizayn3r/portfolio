@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 11. Content only: the title, date and other details are in ./index.js.
 import { BacktrackingDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part11";
+import moreSolutions from "./dsaSolutions/part11";
 
 const template = `def backtrack(path, choices):
     if is_complete(path):
@@ -139,6 +141,18 @@ def find_words(board, words):
             dfs(r, c, trie.root)
     return found`;
 
+const solutions = {
+    ...moreSolutions,
+    78: { time: "O(n * 2^n)", space: "O(n)", code: subsets },
+    46: { time: "O(n * n!)", space: "O(n)", code: perms },
+    39: { time: "exponential", space: "O(target)", code: combSum },
+    208: { time: "O(L) per call", space: "O(total letters)", code: trie },
+    51: { time: "O(n!)", space: "O(n^2)", code: queens },
+    212: { time: "O(m * n * 3^L)", space: "O(total letters)", code: `${trie}
+
+${wordSearch2}` },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "When a problem asks for all combinations, permutations, subsets or arrangements, there's no shortcut: you have to generate them. Backtracking does it systematically by building one choice at a time and undoing it. Tries are the data structure that makes word-based backtracking fast." },
@@ -170,8 +184,8 @@ const post = {
         { type: "p", text: "Searching for each word separately repeats work. With all words in a trie, one board search finds them all, and stops as soon as no word continues the current path:" },
         { type: "code", lang: "python", code: wordSearch2 },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["78. Subsets", "Medium", "Record every path"],
             ["90. Subsets II", "Medium", "Sort, skip equal siblings"],
             ["46. Permutations", "Medium", "used[] array"],
@@ -181,8 +195,8 @@ const post = {
             ["17. Letter Combinations of a Phone Number", "Medium", "One digit per level"],
             ["131. Palindrome Partitioning", "Medium", "Cut only at palindromes"],
             ["79. Word Search", "Medium", "Mark and restore cells"],
-            ["208. Implement Trie", "Medium", "Children map per node"],
-            ["211. Add and Search Words", "Medium", "Trie + DFS for wildcards"],
+            ["208. Implement Trie", "Medium", "Children map per node", "implement-trie-prefix-tree"],
+            ["211. Add and Search Words", "Medium", "Trie + DFS for wildcards", "design-add-and-search-words-data-structure"],
             ["51. N-Queens", "Hard", "Column and diagonal sets"],
             ["37. Sudoku Solver", "Hard", "Row, column and box sets"],
             ["212. Word Search II", "Hard", "Board DFS guided by a trie"],

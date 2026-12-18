@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 2. Content only: the title, date and other details are in ./index.js.
 import { TwoPointersDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part2";
+import moreSolutions from "./dsaSolutions/part2";
 
 const twoSum2 = `# 167. Two Sum II: sorted input, find two numbers that add to target.
 def two_sum(numbers, target):
@@ -93,6 +95,20 @@ def remove_duplicates(nums):
             write += 1
     return write`;
 
+const solutions = {
+    ...moreSolutions,
+    167: { time: "O(n)", space: "O(1)", code: twoSum2 },
+    15: { time: "O(n^2)", space: "O(1)", code: threeSum },
+    11: { time: "O(n)", space: "O(1)", code: container },
+    42: { time: "O(n)", space: "O(1)", code: trap },
+    141: { time: "O(n)", space: "O(1)", code: `${cycle}
+
+# 141 only asks whether there is a cycle:
+def has_cycle(head):
+    return detect_cycle(head) is not None` },
+    142: { time: "O(n)", space: "O(1)", code: cycle },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "Two pointers is usually the first pattern people learn, and it shows up everywhere: pair sums, palindromes, partitioning, merging, and cycle detection in linked lists. The idea is to replace a nested loop with two indexes that each move in one direction, so the total work is O(n)." },
@@ -129,10 +145,10 @@ const post = {
         { type: "code", lang: "python", code: cycle },
         { type: "p", text: "Find the Duplicate Number (287) is the same algorithm in disguise: treat each value as a pointer to the next index, and the duplicate is where the cycle starts." },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["125. Valid Palindrome", "Easy", "Opposite ends, skip non-alphanumeric"],
-            ["167. Two Sum II", "Medium", "Move the pointer that fixes the sum"],
+            ["167. Two Sum II", "Medium", "Move the pointer that fixes the sum", "two-sum-ii-input-array-is-sorted"],
             ["15. 3Sum", "Medium", "Sort, fix one, two-pointer the rest"],
             ["11. Container With Most Water", "Medium", "Move the shorter wall"],
             ["42. Trapping Rain Water", "Hard", "Process the lower side"],
@@ -141,7 +157,7 @@ const post = {
             ["141. Linked List Cycle", "Easy", "Fast and slow meet"],
             ["142. Linked List Cycle II", "Medium", "Reset one pointer to head"],
             ["287. Find the Duplicate Number", "Medium", "Values as next pointers"],
-            ["19. Remove Nth Node From End", "Medium", "Give fast an n-step head start"],
+            ["19. Remove Nth Node From End", "Medium", "Give fast an n-step head start", "remove-nth-node-from-end-of-list"],
         ] },
         { type: "p", text: "Next: sliding window, two pointers' close relative for contiguous subarrays and substrings." },
     ],

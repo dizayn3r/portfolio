@@ -33,7 +33,7 @@ const approach = `def solve(problem):
 
 const post = {
     blocks: [
-        { type: "p", text: "There are thousands of coding interview problems, but only about twenty ideas behind them. Once you can spot which pattern a problem needs, \"I've never seen this one\" turns into \"this is a sliding window with a hash map\". This series covers every common pattern, with a reusable template and the famous problems that use it." },
+        { type: "p", text: "There are thousands of coding interview problems, but only about twenty ideas behind them. Once you can spot which pattern a problem needs, \"I've never seen this one\" turns into \"this is a sliding window with a hash map\". This series covers every common pattern, with a reusable template and the famous problems that use it. Every part ends with a practice list, and each of the 155 problems in those lists opens to a description, an example and a full solution." },
         { type: "p", text: "All code is in Python, because it's short and close to pseudocode. Each idea translates directly to Java, C++, Dart or JavaScript." },
 
         { type: "h2", text: "Big-O in one minute" },

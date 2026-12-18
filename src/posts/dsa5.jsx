@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 5. Content only: the title, date and other details are in ./index.js.
 import { BinarySearchDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part5";
+import moreSolutions from "./dsaSolutions/part5";
 
 const template = `# The one template: find the first index where condition(i) is True.
 # Works whenever the condition is False, False, ..., True, True (monotonic).
@@ -101,6 +103,15 @@ def find_median_sorted_arrays(a, b):
         else:
             lo = i + 1`;
 
+const solutions = {
+    ...moreSolutions,
+    74: { time: "O(log(m * n))", space: "O(1)", code: matrix },
+    153: { time: "O(log n)", space: "O(1)", code: findMin },
+    33: { time: "O(log n)", space: "O(1)", code: rotated },
+    875: { time: "O(n log(max))", space: "O(1)", code: koko },
+    4: { time: "O(log(min(m, n)))", space: "O(1)", code: median },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "Binary search halves the search space each step, so a million items need only twenty checks. It's famous for off-by-one bugs, but with one template and one question (\"is the condition monotonic?\") it becomes routine. The bigger idea is that you can binary search over answers, not just arrays." },
@@ -132,17 +143,17 @@ const post = {
         { type: "p", text: "Binary search for how many elements to take from the shorter array so that everything on the left of the split is smaller than everything on the right:" },
         { type: "code", lang: "python", code: median },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["704. Binary Search", "Easy", "The template"],
             ["35. Search Insert Position", "Easy", "First index ≥ target"],
-            ["34. First and Last Position", "Medium", "Two boundary searches"],
+            ["34. First and Last Position", "Medium", "Two boundary searches", "find-first-and-last-position-of-element-in-sorted-array"],
             ["74. Search a 2D Matrix", "Medium", "Flatten the index"],
             ["153. Find Minimum in Rotated Sorted Array", "Medium", "Compare mid with hi"],
             ["33. Search in Rotated Sorted Array", "Medium", "One half is always sorted"],
             ["162. Find Peak Element", "Medium", "Climb towards the larger neighbour"],
             ["875. Koko Eating Bananas", "Medium", "Search the speed"],
-            ["1011. Capacity To Ship Packages", "Medium", "Search the capacity"],
+            ["1011. Capacity To Ship Packages", "Medium", "Search the capacity", "capacity-to-ship-packages-within-d-days"],
             ["981. Time Based Key-Value Store", "Medium", "Search timestamps"],
             ["410. Split Array Largest Sum", "Hard", "Search the largest sum"],
             ["4. Median of Two Sorted Arrays", "Hard", "Search the partition"],

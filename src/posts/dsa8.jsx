@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 8. Content only: the title, date and other details are in ./index.js.
 import { TreeTraversalDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part8";
+import moreSolutions from "./dsaSolutions/part8";
 
 const bfs = `# 102. Binary Tree Level Order Traversal
 from collections import deque
@@ -110,6 +112,18 @@ def deserialize(data):
         return node
     return build()`;
 
+const solutions = {
+    ...moreSolutions,
+    104: { time: "O(n)", space: "O(h)", code: depth },
+    543: { time: "O(n)", space: "O(h)", code: depth },
+    102: { time: "O(n)", space: "O(n)", code: bfs },
+    98: { time: "O(n)", space: "O(h)", code: validBst },
+    230: { time: "O(h + k)", space: "O(h)", code: validBst },
+    236: { time: "O(n)", space: "O(h)", code: lca },
+    124: { time: "O(n)", space: "O(h)", code: maxPath },
+    297: { time: "O(n)", space: "O(n)", code: serialize },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "Tree problems look varied, but nearly all of them are one of two traversals: breadth-first (level by level, with a queue) or depth-first (down one branch, with recursion). The skill is deciding what each recursive call should return." },
@@ -143,22 +157,22 @@ const post = {
         { type: "code", lang: "python", code: serialize },
         { type: "p", text: "Construct Binary Tree from Preorder and Inorder (105) uses the same recursive build: the first preorder value is the root, and its position in the inorder list splits left from right." },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["226. Invert Binary Tree", "Easy", "Swap children, recurse"],
-            ["104. Maximum Depth", "Easy", "1 + max of children"],
+            ["104. Maximum Depth", "Easy", "1 + max of children", "maximum-depth-of-binary-tree"],
             ["100. Same Tree", "Easy", "Compare in parallel"],
             ["572. Subtree of Another Tree", "Easy", "Same Tree at every node"],
             ["543. Diameter of Binary Tree", "Easy", "Return height, track path"],
             ["110. Balanced Binary Tree", "Easy", "Height or −1 for unbalanced"],
-            ["102. Level Order Traversal", "Medium", "Queue, one level per loop"],
-            ["199. Right Side View", "Medium", "Last node of each level"],
-            ["98. Validate BST", "Medium", "Pass a range down"],
-            ["230. Kth Smallest in a BST", "Medium", "In-order, stop at k"],
-            ["236. Lowest Common Ancestor", "Medium", "Found on both sides → this node"],
-            ["105. Build Tree from Preorder and Inorder", "Medium", "Root splits inorder"],
+            ["102. Level Order Traversal", "Medium", "Queue, one level per loop", "binary-tree-level-order-traversal"],
+            ["199. Right Side View", "Medium", "Last node of each level", "binary-tree-right-side-view"],
+            ["98. Validate BST", "Medium", "Pass a range down", "validate-binary-search-tree"],
+            ["230. Kth Smallest in a BST", "Medium", "In-order, stop at k", "kth-smallest-element-in-a-bst"],
+            ["236. Lowest Common Ancestor", "Medium", "Found on both sides → this node", "lowest-common-ancestor-of-a-binary-tree"],
+            ["105. Build Tree from Preorder and Inorder", "Medium", "Root splits inorder", "construct-binary-tree-from-preorder-and-inorder-traversal"],
             ["124. Binary Tree Maximum Path Sum", "Hard", "Drop negative gains"],
-            ["297. Serialize and Deserialize", "Hard", "Preorder with null markers"],
+            ["297. Serialize and Deserialize", "Hard", "Preorder with null markers", "serialize-and-deserialize-binary-tree"],
         ] },
         { type: "p", text: "Next: graphs. Trees are graphs without cycles, so the same BFS and DFS carry over, plus topological sort and union find." },
     ],

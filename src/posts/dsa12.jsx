@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 12. Content only: the title, date and other details are in ./index.js.
 import { DpTableDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part12";
+import moreSolutions from "./dsaSolutions/part12";
 
 const climb = `# 70. Climbing Stairs: from recursion to DP in three steps.
 from functools import cache
@@ -126,6 +128,20 @@ def word_break(s, words):
                 break
     return dp[len(s)]`;
 
+const solutions = {
+    ...moreSolutions,
+    70: { time: "O(n)", space: "O(1)", code: climb },
+    198: { time: "O(n)", space: "O(1)", code: robber },
+    322: { time: "O(amount * coins)", space: "O(amount)", code: coin },
+    518: { time: "O(amount * coins)", space: "O(amount)", code: coin },
+    416: { time: "O(n * sum)", space: "O(sum)", code: knapsack },
+    300: { time: "O(n log n)", space: "O(n)", code: lis },
+    139: { time: "O(n^3)", space: "O(n)", code: wordBreak },
+    62: { time: "O(m * n)", space: "O(n)", code: grid },
+    1143: { time: "O(m * n)", space: "O(m * n)", code: lcs },
+    72: { time: "O(m * n)", space: "O(m * n)", code: lcs },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "Dynamic programming has a reputation for being the hardest topic, but it's backtracking plus memory. If a recursive solution solves the same subproblem many times, store each answer once. The hard part is defining the state; this post groups the famous problems by the shape of that state." },
@@ -171,8 +187,8 @@ const post = {
             ["Tree DP", "each node returns a small tuple: House Robber III returns (rob this, skip this)."],
         ] },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["70. Climbing Stairs", "Easy", "Fibonacci"],
             ["746. Min Cost Climbing Stairs", "Easy", "Min of the two previous"],
             ["198. House Robber", "Medium", "Take or skip"],
@@ -186,7 +202,7 @@ const post = {
             ["139. Word Break", "Medium", "dp[i] = prefix segmentable"],
             ["62. Unique Paths", "Medium", "Above + left"],
             ["1143. Longest Common Subsequence", "Medium", "Diagonal on match"],
-            ["309. Stock with Cooldown", "Medium", "State machine"],
+            ["309. Stock with Cooldown", "Medium", "State machine", "best-time-to-buy-and-sell-stock-with-cooldown"],
             ["72. Edit Distance", "Medium", "Insert, delete, replace"],
             ["312. Burst Balloons", "Hard", "Interval DP, last balloon"],
         ] },

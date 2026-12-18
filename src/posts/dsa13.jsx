@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 13. Content only: the title, date and other details are in ./index.js.
 import { IntervalsDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part13";
+import moreSolutions from "./dsaSolutions/part13";
 
 const jump = `# 55. Jump Game: track the farthest reachable index.
 def can_jump(nums):
@@ -80,9 +82,9 @@ x & 1             # is x odd?
 x & (x - 1)       # clears the lowest set bit; 0 means x is a power of two
 x & -x            # isolates the lowest set bit
 x ^ x == 0        # XOR cancels pairs
-x ^ 0 == x
+x ^ 0 == x`;
 
-# 136. Single Number: every number appears twice except one.
+const xorProblems = `# 136. Single Number: every number appears twice except one.
 def single_number(nums):
     result = 0
     for x in nums:
@@ -103,6 +105,20 @@ def count_bits(n):
         dp[i] = dp[i >> 1] + (i & 1)
     return dp`;
 
+const solutions = {
+    ...moreSolutions,
+    53: { time: "O(n)", space: "O(1)", code: kadane },
+    55: { time: "O(n)", space: "O(1)", code: jump },
+    45: { time: "O(n)", space: "O(1)", code: jump },
+    134: { time: "O(n)", space: "O(1)", code: gas },
+    56: { time: "O(n log n)", space: "O(n)", code: merge },
+    435: { time: "O(n log n)", space: "O(1)", code: merge },
+    253: { time: "O(n log n)", space: "O(n)", code: rooms },
+    136: { time: "O(n)", space: "O(1)", code: xorProblems },
+    338: { time: "O(n)", space: "O(n)", code: xorProblems },
+    268: { time: "O(n)", space: "O(1)", code: xorProblems },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "The last part covers three smaller patterns that appear constantly. Greedy algorithms make the best local choice and never look back. Interval problems are almost always \"sort, then sweep\". Bit manipulation turns some problems into a single pass with O(1) memory." },
@@ -122,10 +138,11 @@ const post = {
 
         { type: "h2", text: "Bit manipulation" },
         { type: "code", lang: "python", code: bits },
+        { type: "code", lang: "python", code: xorProblems },
         { type: "p", text: "Subsets can also be generated with bits: for mask in range(1 << n), element i is included when mask >> i & 1. That's the basis of bitmask DP." },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["53. Maximum Subarray", "Medium", "Kadane"],
             ["55. Jump Game", "Medium", "Farthest reach"],
             ["45. Jump Game II", "Medium", "Levels of reach"],

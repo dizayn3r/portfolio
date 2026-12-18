@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0f17"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.05"/></pattern>
+  </defs>
+  <rect width="1000" height="420" fill="url(#bg)"/>
+  <rect width="1000" height="420" fill="url(#grid)"/>
+  <text x="60" y="115.19999999999999" fill="#818cf8" font-size="16" font-weight="700" letter-spacing="3">BACKEND ESSENTIALS · PART 3</text>
+  <text x="60" y="173.2" fill="#ffffff" font-size="44" font-weight="800">Spring Boot Basics for</text>
+  <text x="60" y="226" fill="#ffffff" font-size="44" font-weight="800">Developers Coming from</text>
+  <text x="60" y="278.79999999999995" fill="#ffffff" font-size="44" font-weight="800">Node.js</text>
+  <rect x="710" y="110" width="200" height="200" rx="28" fill="#f3f4f6"/><image x="754" y="154" width="112" height="112" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBkPSJNMTE2LjQ1MiA2LjY0M2E1OS4xMDQgNTkuMTA0IDAgMDEtNi44MzcgMTIuMTM2QTY0LjI0OSA2NC4yNDkgMCAwMDY0LjIwNS0uMDI2QzI4Ljk4NC0uMDI2IDAgMjguOTgyIDAgNjQuMjQyYTY0LjMxNiA2NC4zMTYgMCAwMDE5Ljk0NSA0Ni41NjJsMi4zNjggMi4xYTY0LjIyIDY0LjIyIDAgMDA0MS4zNTggMTUuMTIyYzMzLjQ4NyAwIDYxLjYzNy0yNi4yNCA2NC4wMjEtNTkuNjgzIDEuNzUxLTE2LjM3MS0zLjA1MS0zNy4wNzctMTEuMjQtNjEuN3pNMjkuMDY3IDExMS4xN2E1LjUgNS41IDAgMDEtNC4yNjkgMi4wMzRjLTMuMDE4IDAtNS40ODctMi40ODQtNS40ODctNS41MDIgMC0zLjAxNyAyLjQ4NS01LjUwMSA1LjQ4Ny01LjUwMSAxLjI1IDAgMi40ODUuNDMzIDMuNDUyIDEuMjM0IDIuMzUxIDEuOSAyLjcxOCA1LjM4NC44MTcgNy43MzV6bTg3LjExOS0xOS4yMzhjLTE1Ljg0MyAyMS4xMjItNDkuNjggMTQuMDAzLTcxLjM3NiAxNS4wMiAwIDAtMy44NTIuMjM0LTcuNzIxLjg2NyAwIDAgMS40NS0uNjE3IDMuMzM1LTEuMzM0IDE1LjIyNi01LjMwMSAyMi40My02LjMzNSAzMS42ODUtMTEuMDg2IDE3LjQyNy04Ljg2OSAzNC42NTQtMjguMjc0IDM4LjI0LTQ4LjQ2My02LjYzNyAxOS40MjItMjYuNzUgMzYuMTEtNDUuMDc3IDQyLjg5NS0xMi41NTcgNC42MzUtMzUuMjM4IDkuMTM2LTM1LjIzOCA5LjEzNmwtLjkxNy0uNDg0Yy0xNS40NDItNy41MTgtMTUuOTEtNDAuOTc3IDEyLjE1Ny01MS43OCAxMi4yOTEtNC43MzUgMjQuMDQ4LTIuMTM0IDM3LjMyMy01LjMwMiAxNC4xNzUtMy4zNjcgMzAuNTY4LTE0LjAwNCAzNy4yMzgtMjcuODc0IDcuNDcxIDIyLjE5IDE2LjQ2IDU2LjkzMi4zNSA3OC40MDV6IiBmaWxsPSIjNzdiYzFmIi8+PC9zdmc+Cg=="/>
+</svg>

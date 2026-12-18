@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 7. Content only: the title, date and other details are in ./index.js.
 import { HeapsDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part7";
+import moreSolutions from "./dsaSolutions/part7";
 
 const reverse = `# 206. Reverse Linked List
 def reverse_list(head):
@@ -97,6 +99,17 @@ class MedianFinder:
             return -self.low[0]
         return (-self.low[0] + self.high[0]) / 2`;
 
+const solutions = {
+    ...moreSolutions,
+    206: { time: "O(n)", space: "O(1)", code: reverse },
+    21: { time: "O(m + n)", space: "O(1)", code: merge2 },
+    25: { time: "O(n)", space: "O(1)", code: kGroup },
+    215: { time: "O(n log k)", space: "O(k)", code: topK },
+    347: { time: "O(n)", space: "O(n)", code: topK },
+    23: { time: "O(N log k)", space: "O(k)", code: kWay },
+    295: { time: "O(log n) add / O(1) median", space: "O(n)", code: median },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "Linked list problems test careful pointer handling more than clever ideas. Heaps solve a different family: whenever you repeatedly need the smallest or largest item from a changing collection. This post covers in-place reversal, merging, top K, K-way merge and the two-heaps pattern." },
@@ -126,8 +139,8 @@ const post = {
         { type: "code", lang: "python", code: median },
         { type: "p", text: "Sliding Window Median (480) and IPO (502) use two heaps too: one for what's available, one for what's chosen." },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["206. Reverse Linked List", "Easy", "prev, curr, next"],
             ["21. Merge Two Sorted Lists", "Easy", "Dummy head"],
             ["143. Reorder List", "Medium", "Middle, reverse second half, merge"],

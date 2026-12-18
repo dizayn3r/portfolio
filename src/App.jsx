@@ -1,64 +1,107 @@
-import { useEffect, useState } from "react";
-import Navbar        from "./components/Navbar";
-import Hero          from "./components/Hero";
-import About         from "./components/About";
-import Skills        from "./components/Skills";
-import Projects      from "./components/Projects";
-import Blog          from "./components/Blog";
-import BlogPost      from "./components/BlogPost";
-import Experience    from "./components/Experience";
-import Education     from "./components/Education";
-import Contact       from "./components/Contact";
-import Footer        from "./components/Footer";
-import ThemeToggle   from "./components/ThemeToggle";
-import { getPost }   from "./posts";
+import { Suspense, lazy, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { MotionConfig } from "framer-motion";
+import Navbar from "./components/Navbar";
+import CommandPalette from "./components/CommandPalette";
+import Hero from "./components/Hero";
+import Impact from "./components/Impact";
+import Work from "./components/Work";
+import Architecture from "./components/Architecture";
+import Leadership from "./components/Leadership";
+import Stack from "./components/Stack";
+import Journey from "./components/Journey";
+import Blog from "./components/Blog";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import { getPost } from "./posts";
+import { getCaseStudy } from "./data/projects";
+import { sectionAliases } from "./data/profile";
 
-// Posts live at #/blog/<slug>; any other hash is a section on the home page.
-const postFromHash = () => {
-    const m = window.location.hash.match(/^#\/blog\/([\w-]+)/);
-    return m ? getPost(m[1]) ?? null : null;
+const BlogPost = lazy(() => import("./components/BlogPost"));
+const CaseStudy = lazy(() => import("./components/CaseStudy"));
+
+// Posts live at #/blog/<slug> and case studies at #/work/<slug>. Any other hash is a section on the home page.
+const readRoute = () => {
+    const [, kind, slug] = window.location.hash.match(/^#\/(blog|work)\/([\w-]+)/) ?? [];
+    if (kind === "blog" && getPost(slug)) return { key: slug, post: getPost(slug) };
+    if (kind === "work" && getCaseStudy(slug)) return { key: slug, study: getCaseStudy(slug) };
+    return { key: "home" };
+};
+
+const sectionFromHash = () => {
+    const id = window.location.hash.slice(1);
+    return sectionAliases[id] ?? id;
 };
 
 export default function App() {
-    const [post, setPost] = useState(postFromHash);
+    const [route, setRoute] = useState(readRoute);
+    const [searching, setSearching] = useState(false);
 
     useEffect(() => {
-        const onHash = () => setPost(postFromHash());
+        const onHash = () => {
+            const next = readRoute();
+            // Moving between sections of the same page isn't a page change.
+            const update = () => setRoute((old) => (old.key === next.key ? old : next));
+            const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (document.startViewTransition && !calm && window.location.hash.startsWith("#/")) {
+                // Resizing the window cancels a running transition. The page still changes, so that isn't an error.
+                const transition = document.startViewTransition(() => flushSync(update));
+                transition.ready.catch(() => {});
+            } else update();
+            if (next.key === "home") {
+                const id = window.location.hash.slice(1);
+                if (sectionAliases[id]) document.getElementById(sectionAliases[id])?.scrollIntoView();
+            }
+        };
+        const onKey = (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearching((s) => !s); }
+        };
         window.addEventListener("hashchange", onHash);
-        return () => window.removeEventListener("hashchange", onHash);
+        document.addEventListener("keydown", onKey);
+        return () => { window.removeEventListener("hashchange", onHash); document.removeEventListener("keydown", onKey); };
     }, []);
 
-    // Coming back from a post to a section link (e.g. #blog): scroll once it has rendered.
+    // Arriving at a section from another page or a direct link: jump there, and again once images have settled.
     useEffect(() => {
-        if (post) return;
-        const id = window.location.hash.slice(1);
-        if (!id) return;
-        // Jump instantly, and again once images/animations have settled the layout.
+        if (route.key !== "home") return;
+        const id = sectionFromHash();
+        if (!id || id.startsWith("/")) return;
         const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
         const raf = requestAnimationFrame(jump);
         const t = setTimeout(jump, 400);
         return () => { cancelAnimationFrame(raf); clearTimeout(t); };
-    }, [post]);
+    }, [route]);
+
+    const skip = (e) => {
+        e.preventDefault();
+        const main = document.getElementById("main");
+        main?.focus();
+        main?.scrollIntoView();
+    };
 
     return (
-        <div className="bg-white dark:bg-[#0f0f17] text-gray-900 dark:text-white min-h-screen antialiased transition-colors duration-300">
-            <Navbar key={post ? "post" : "home"} />
-            {post ? (
-                <BlogPost post={post} />
-            ) : (
-                <>
+        <MotionConfig reducedMotion="user">
+            <a href="#main" onClick={skip} className="btn btn-primary fixed left-4 top-3 z-[60] -translate-y-20 focus:translate-y-0">Skip to content</a>
+            <Navbar key={route.key === "home" ? "home" : "page"} onSearch={() => setSearching(true)} />
+            <CommandPalette open={searching} onClose={() => setSearching(false)} />
+            {route.key === "home" ? (
+                <main id="main" tabIndex={-1} className="outline-none">
                     <Hero />
-                    <About />
-                    <Skills />
-                    <Projects />
+                    <Impact />
+                    <Work />
+                    <Architecture />
+                    <Leadership />
+                    <Stack />
+                    <Journey />
                     <Blog />
-                    <Experience />
-                    <Education />
                     <Contact />
-                </>
+                </main>
+            ) : (
+                <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+                    {route.post ? <BlogPost post={route.post} /> : <CaseStudy key={route.key} study={route.study} />}
+                </Suspense>
             )}
             <Footer />
-            <ThemeToggle />
-        </div>
+        </MotionConfig>
     );
 }

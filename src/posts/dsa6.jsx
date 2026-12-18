@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 6. Content only: the title, date and other details are in ./index.js.
 import { MonotonicStackDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part6";
+import moreSolutions from "./dsaSolutions/part6";
 
 const parens = `# 20. Valid Parentheses
 def is_valid(s):
@@ -86,6 +88,16 @@ def max_sliding_window(nums, k):
             result.append(nums[window[0]])
     return result`;
 
+const solutions = {
+    ...moreSolutions,
+    20: { time: "O(n)", space: "O(n)", code: parens },
+    155: { time: "O(1) per call", space: "O(n)", code: minStack },
+    150: { time: "O(n)", space: "O(n)", code: rpn },
+    739: { time: "O(n)", space: "O(n)", code: temps },
+    84: { time: "O(n)", space: "O(n)", code: histogram },
+    239: { time: "O(n)", space: "O(k)", code: deque },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "A stack is the right tool whenever the most recent unfinished thing must be dealt with first: matching brackets, undo, evaluating expressions, or walking back through a path. A monotonic stack adds one rule (keep the stack sorted) and solves a whole family of \"next greater element\" problems in O(n)." },
@@ -112,8 +124,8 @@ const post = {
         { type: "p", text: "When elements also leave from the front, as in a sliding window, use a deque with the same rule:" },
         { type: "code", lang: "python", code: deque },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["20. Valid Parentheses", "Easy", "Push opens, match closes"],
             ["155. Min Stack", "Medium", "Store the min with each entry"],
             ["150. Evaluate Reverse Polish Notation", "Medium", "Operands on the stack"],

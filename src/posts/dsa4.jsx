@@ -1,5 +1,7 @@
 // DSA Patterns series, Part 4. Content only: the title, date and other details are in ./index.js.
 import { PrefixSumDiagram } from "./diagrams/dsaDiagrams";
+import problems from "./dsaProblems/part4";
+import moreSolutions from "./dsaSolutions/part4";
 
 const twoSum = `# 1. Two Sum: the most famous interview problem.
 def two_sum(nums, target):
@@ -89,6 +91,16 @@ class LRUCache:
             self.data.popitem(last=False)  # evict least recently used
 # In an interview, be ready to build it from a dict + doubly linked list.`;
 
+const solutions = {
+    ...moreSolutions,
+    1: { time: "O(n)", space: "O(n)", code: twoSum },
+    49: { time: "O(n * k)", space: "O(n * k)", code: anagrams },
+    128: { time: "O(n)", space: "O(n)", code: consecutive },
+    238: { time: "O(n)", space: "O(1)", code: product },
+    560: { time: "O(n)", space: "O(n)", code: subarrayK },
+    146: { time: "O(1) per call", space: "O(capacity)", code: lru },
+};
+
 const post = {
     blocks: [
         { type: "p", text: "A hash map turns \"search the whole array again\" into an O(1) lookup. Prefix sums turn \"add up this range again\" into one subtraction. Between them, they remove the inner loop from a huge number of brute-force solutions." },
@@ -120,8 +132,8 @@ const post = {
         { type: "h2", text: "Design: LRU Cache" },
         { type: "code", lang: "python", code: lru },
 
-        { type: "h2", text: "Practice list" },
-        { type: "table", head: ["Problem", "Difficulty", "Key idea"], rows: [
+        { type: "h2", text: "Practice list with solutions" },
+        { type: "problems", problems, solutions, rows: [
             ["1. Two Sum", "Easy", "Store value → index, look up the complement"],
             ["217. Contains Duplicate", "Easy", "Set"],
             ["242. Valid Anagram", "Easy", "Letter counts"],
@@ -129,7 +141,7 @@ const post = {
             ["347. Top K Frequent Elements", "Medium", "Counts, then bucket sort or heap"],
             ["128. Longest Consecutive Sequence", "Medium", "Start only at run beginnings"],
             ["238. Product of Array Except Self", "Medium", "Prefix and suffix products"],
-            ["303. Range Sum Query", "Easy", "Prefix sums"],
+            ["303. Range Sum Query", "Easy", "Prefix sums", "range-sum-query-immutable"],
             ["560. Subarray Sum Equals K", "Medium", "Prefix sum counts in a map"],
             ["974. Subarray Sums Divisible by K", "Medium", "Store prefix % k"],
             ["525. Contiguous Array", "Medium", "0 → −1, longest zero-sum"],
