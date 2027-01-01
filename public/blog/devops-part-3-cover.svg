@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0f17"/><stop offset="1" stop-color="#431407"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.05"/></pattern>
+  </defs>
+  <rect width="1000" height="420" fill="url(#bg)"/>
+  <rect width="1000" height="420" fill="url(#grid)"/>
+  <text x="60" y="141.6" fill="#fb923c" font-size="16" font-weight="700" letter-spacing="3">DEVOPS ESSENTIALS · PART 3</text>
+  <text x="60" y="199.6" fill="#ffffff" font-size="44" font-weight="800">Nginx as a Reverse</text>
+  <text x="60" y="252.39999999999998" fill="#ffffff" font-size="44" font-weight="800">Proxy</text>
+  <rect x="710" y="110" width="200" height="200" rx="28" fill="#f3f4f6"/><image x="754" y="154" width="112" height="112" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBkPSJNMjQuNSA1MC41Yy0xLjUgMC0yLjUgMS4yLTIuNSAyLjd2MTQuMWwtMTUuOS0xNmMtLjgtLjgtMi4yLTEtMy4yLS42UzEgNTIuMSAxIDUzLjJ2MjAuN2MwIDEuNSAxLjUgMi43IDMgMi43czMtMS4yIDMtMi43VjU5LjhsMTYuMSAxNmMuNS41IDEuMi44IDEuOS44LjMgMCAuNC0uMS43LS4yIDEtLjQgMS4zLTEuNCAxLjMtMi41VjUzLjNjMC0xLjUtMS0yLjgtMi41LTIuOHptMTkuNyAxMS44Yy0xLjQgMC0yLjcgMS40LTIuNyAyLjhzMS4zIDIuOCAyLjcgMi44bDYuNi40LTEuNSAzLjdoLTguNWwtNC4yLTcuOSA0LjMtOC4xSDUwbDIuMSA0aDUuNUw1NCA1Mi4xbC0uOC0xLjFIMzcuNmwtLjcgMS4yTDMxIDYyLjVsLS43IDEuMy43IDEuMyA1LjggMTAuMy44IDEuNmgxNS4xbC43LTEuNyA0LjMtOSAxLjktNC4zaC00LjRsLTExIC4zek02NSA1MC41Yy0xLjQgMC0zIDEuMy0zIDIuN1Y2MGg2di02LjdjMC0xLjUtMS42LTIuOC0zLTIuOHptMzAuNC4zYy0xLS40LTIuNC0uMi0zLjEuNkw3NiA2Ny40VjUzLjNjMC0xLjUtMS0yLjctMi41LTIuN1M3MSA1MS44IDcxIDUzLjNWNzRjMCAxLjEuNyAyLjEgMS43IDIuNS4zLjEuNy4yIDEgLjIuNyAwIDEuNi0uMyAyLjEtLjhsMTYuMi0xNlY3NGMwIDEuNSAxIDIuNyAyLjUgMi43Uzk3IDc1LjUgOTcgNzRWNTMuM2MwLTEuMS0uNi0yLjEtMS42LTIuNXptMjEuOCAxMi44bDguNC04LjRjMS4xLTEuMSAxLjEtMi44IDAtMy44LTEuMS0xLjEtMi44LTEuMS0zLjggMGwtOC40IDguNC04LjQtOC40Yy0xLjEtMS4xLTIuOC0xLjEtMy44IDAtMS4xIDEuMS0xLjEgMi44IDAgMy44bDguNCA4LjQtOC40IDguNGMtMS4xIDEuMS0xLjEgMi44IDAgMy44LjUuNSAxLjIuOCAxLjkuOHMxLjQtLjMgMS45LS44bDguNC04LjQgOC40IDguNGMuNS41IDEuMi44IDEuOS44czEuNC0uMyAxLjktLjhjMS4xLTEuMSAxLjEtMi44IDAtMy44bC04LjQtOC40ek02MiA3My45YzAgMS40IDEuNSAyLjcgMyAyLjcgMS40IDAgMy0xLjMgMy0yLjdWNjJoLTZ2MTEuOXoiIGZpbGw9IiMwOTAiLz48L3N2Zz4="/>
+</svg>

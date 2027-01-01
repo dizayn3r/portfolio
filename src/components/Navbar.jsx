@@ -1,140 +1,61 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import { sections } from "../data/profile";
 
-const links = [
-    { label: "About",       href: "#about"      },
-    { label: "Skills",      href: "#skills"     },
-    { label: "Projects",    href: "#projects"   },
-    { label: "Blog",        href: "#blog"       },
-    { label: "Experience",  href: "#experience" },
-    { label: "Certificates",href: "#education"  },
-    { label: "Contact",     href: "#contact"    },
-];
+const icon = "grid size-11 place-items-center text-mute transition-colors hover:text-signal";
 
-export default function Navbar() {
-    const [isOpen,    setIsOpen]    = useState(false);
-    const [scrolled,  setScrolled]  = useState(false);
-    const [active,    setActive]    = useState("");
+export default function Navbar({ onSearch }) {
+    const [open, setOpen] = useState(false);
+    const [active, setActive] = useState("");
     const { isDarkMode, toggleTheme } = useTheme();
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 60);
-        window.addEventListener("scroll", onScroll);
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
-
-    // Highlight active nav link based on scroll position
-    useEffect(() => {
-        const ids = links.map((l) => l.href.slice(1));
         const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
-            },
+            (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }),
             { rootMargin: "-40% 0px -55% 0px" }
         );
-        ids.forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) observer.observe(el);
-        });
+        ["top", ...sections.map((s) => s.id)].forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
         return () => observer.disconnect();
     }, []);
 
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [open]);
+
     return (
-        <motion.header
-            initial={{ y: -64, opacity: 0 }}
-            animate={{ y: 0,   opacity: 1 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                scrolled
-                    ? "bg-white/90 dark:bg-[#0f0f17]/90 backdrop-blur-lg border-b border-gray-200 dark:border-white/8 shadow-sm"
-                    : "bg-transparent"
-            }`}
-        >
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                {/* Logo */}
-                <a href="#" className="font-extrabold text-lg tracking-tight">
-                    <span className="text-gray-900 dark:text-white">SK</span>
-                    <span className="text-blue-600 dark:text-blue-400">.</span>
+        <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+            <div className="wrap flex h-16 items-center justify-between gap-4">
+                <a href="#top" className="flex items-center gap-2.5 py-2 font-mono text-sm font-medium" aria-label="Shashi Kant, home">
+                    <span aria-hidden="true" className="size-2.5 rotate-45 bg-signal" />Shashi Kant
                 </a>
-
-                {/* Desktop nav */}
-                <nav className="hidden md:flex items-center gap-1">
-                    {links.map((l) => (
-                        <a
-                            key={l.href}
-                            href={l.href}
-                            className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${
-                                active === l.href.slice(1)
-                                    ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10"
-                                    : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5"
-                            }`}
-                        >
-                            {l.label}
-                        </a>
-                    ))}
+                <nav aria-label="Main" className="hidden xl:block">
+                    <ul className="flex">
+                        {sections.map((s) => (
+                            <li key={s.id}>
+                                <a href={`#${s.id}`} aria-current={active === s.id ? "true" : undefined} className={`relative block px-3.5 py-2 text-sm transition-colors ${active === s.id ? "text-signal" : "text-mute hover:text-ink"}`}>{s.label}</a>
+                            </li>
+                        ))}
+                    </ul>
                 </nav>
-
-                {/* Right controls */}
-                <div className="flex items-center gap-2">
-                    <button
-                        onClick={toggleTheme}
-                        aria-label="Toggle theme"
-                        className="p-2 rounded-full border border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-all duration-200"
-                    >
-                        {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
+                <div className="-mr-3 flex items-center">
+                    <button onClick={onSearch} aria-label="Search this site" aria-keyshortcuts="Meta+K Control+K" className={`${icon} sm:flex sm:w-auto sm:items-center sm:gap-2 sm:px-3`}>
+                        <Search size={17} aria-hidden="true" /><kbd className="font-mono text-xs max-sm:hidden">⌘K</kbd>
                     </button>
-
-                    <a
-                        href="mailto:skantin@sknt.in"
-                        className="hidden md:inline-flex text-sm font-semibold px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white transition-all duration-200"
-                    >
-                        Hire me
-                    </a>
-
-                    {/* Mobile hamburger */}
-                    <button
-                        onClick={() => setIsOpen(!isOpen)}
-                        className="md:hidden p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
-                        aria-label="Toggle menu"
-                    >
-                        {isOpen ? <X size={20} /> : <Menu size={20} />}
-                    </button>
+                    <button onClick={toggleTheme} aria-label={isDarkMode ? "Use light theme" : "Use dark theme"} className={icon}>{isDarkMode ? <Sun size={17} /> : <Moon size={17} />}</button>
+                    <button onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu" className={`${icon} xl:hidden`}>{open ? <X size={20} /> : <Menu size={20} />}</button>
                 </div>
             </div>
-
-            {/* Mobile menu */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{   opacity: 0, height: 0 }}
-                        className="md:hidden bg-white dark:bg-[#13131f] border-b border-gray-200 dark:border-white/8"
-                    >
-                        <div className="px-4 py-3 flex flex-col gap-1">
-                            {links.map((l) => (
-                                <a
-                                    key={l.href}
-                                    href={l.href}
-                                    onClick={() => setIsOpen(false)}
-                                    className="px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg transition-colors"
-                                >
-                                    {l.label}
-                                </a>
-                            ))}
-                            <a
-                                href="mailto:skantin@sknt.in"
-                                onClick={() => setIsOpen(false)}
-                                className="mt-2 px-3 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg text-center transition-colors"
-                            >
-                                Hire me
-                            </a>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </motion.header>
+            {open && (
+                <nav id="menu" aria-label="Main" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg xl:hidden">
+                    <ul className="wrap py-4">
+                        {sections.map((s) => <li key={s.id} className="border-b border-line"><a href={`#${s.id}`} onClick={() => setOpen(false)} className="block py-4 text-2xl font-semibold tracking-tight hover:text-signal">{s.label}</a></li>)}
+                    </ul>
+                </nav>
+            )}
+        </header>
     );
 }

@@ -1,14 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/sk.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="/src/styles.css" rel="stylesheet">
-    <title>Shashi Kant</title>
+    <title>Shashi Kant | Tech Lead, Mobile and Full-Stack Engineering</title>
+    <meta name="description" content="Tech Lead with 6+ years in software, leading a team of 6 and 4 projects. Flutter architecture, Node.js and Django backends, AWS and production delivery." />
+    <meta name="theme-color" content="#07090a" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Shashi Kant, Tech Lead" />
+    <meta property="og:description" content="Building products, leading engineers, engineering for scale. Case studies, architecture and writing." />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shashi Kant",
+        "jobTitle": "Tech Lead",
+        "worksFor": { "@type": "Organization", "name": "Applore Technologies" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Ghaziabad", "addressCountry": "IN" },
+        "sameAs": ["https://www.linkedin.com/in/skantin/", "https://github.com/dizayn3r", "https://dev.to/skntin"],
+        "knowsAbout": ["Flutter", "Mobile architecture", "Node.js", "Django", "AWS", "Engineering leadership"]
+      }
+    </script>
+    <script>
+      // Dark unless the visitor chose light. Applied before first paint, so the theme never flashes.
+      if (localStorage.getItem("sk-theme") === "light") document.documentElement.classList.remove("dark");
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Shashi Kant is a Tech Lead for mobile and full-stack engineering. This site needs JavaScript to show its case studies and posts.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

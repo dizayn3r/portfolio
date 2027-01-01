@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@tailwindcss/vite": "^4.0.14",
     "framer-motion": "^12.5.0",
     "lucide-react": "^0.483.0",

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f0f17"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="420" fill="url(#bg)"/>
+  <rect width="1000" height="420" fill="url(#grid)"/>
+
+  <text x="60" y="150" fill="#fb7185" font-size="16" font-weight="700" letter-spacing="3">FLUTTER DEEP DIVES</text>
+  <text x="60" y="222" fill="#ffffff" font-size="64" font-weight="800">Part 4</text>
+  <text x="60" y="268" fill="#cbd5e1" font-size="22" font-weight="500">App security: storage,</text>
+  <text x="60" y="298" fill="#cbd5e1" font-size="22" font-weight="500">pinning and secrets</text>
+
+  <!-- Phone -->
+  <g transform="translate(700 40)">
+    <rect x="0" y="0" width="200" height="340" rx="30" fill="#0b1220" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+    <rect x="70" y="12" width="60" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+    <rect x="12" y="30" width="176" height="298" rx="18" fill="#ffffff" fill-opacity="0.05"/>
+    <!-- app bar -->
+    <rect x="12" y="30" width="176" height="44" rx="18" fill="#fb7185" fill-opacity="0.35"/>
+    <rect x="28" y="47" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.85"/>
+    <!-- list tiles -->
+    <g fill="#ffffff">
+      <circle cx="38" cy="102" r="12" fill="#fb7185" fill-opacity="0.6"/>
+      <rect x="58" y="94" width="100" height="8" rx="4" fill-opacity="0.75"/>
+      <rect x="58" y="108" width="70" height="6" rx="3" fill-opacity="0.35"/>
+      <circle cx="38" cy="146" r="12" fill="#fb7185" fill-opacity="0.6"/>
+      <rect x="58" y="138" width="110" height="8" rx="4" fill-opacity="0.75"/>
+      <rect x="58" y="152" width="60" height="6" rx="3" fill-opacity="0.35"/>
+      <circle cx="38" cy="190" r="12" fill="#fb7185" fill-opacity="0.6"/>
+      <rect x="58" y="182" width="90" height="8" rx="4" fill-opacity="0.75"/>
+      <rect x="58" y="196" width="80" height="6" rx="3" fill-opacity="0.35"/>
+      <circle cx="38" cy="234" r="12" fill="#fb7185" fill-opacity="0.6"/>
+      <rect x="58" y="226" width="105" height="8" rx="4" fill-opacity="0.75"/>
+      <rect x="58" y="240" width="55" height="6" rx="3" fill-opacity="0.35"/>
+    </g>
+    <!-- bottom nav + FAB -->
+    <rect x="12" y="290" width="176" height="38" rx="0" fill="#ffffff" fill-opacity="0.06"/>
+    <circle cx="50" cy="309" r="6" fill="#fb7185"/>
+    <circle cx="100" cy="309" r="6" fill="#ffffff" fill-opacity="0.35"/>
+    <circle cx="150" cy="309" r="6" fill="#ffffff" fill-opacity="0.35"/>
+    <circle cx="160" cy="262" r="16" fill="#fb7185"/>
+    <path d="M160 254v16M152 262h16" stroke="#0b1220" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- deep dive motif -->
+  <g transform="translate(600 210)" fill="none" stroke="#fb7185">
+    <circle r="22" stroke-opacity="0.9" stroke-width="2"/>
+    <circle r="44" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle r="66" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <path d="M0 -8V8M-8 0H8" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

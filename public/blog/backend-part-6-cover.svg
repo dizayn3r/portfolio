@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0f17"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.05"/></pattern>
+  </defs>
+  <rect width="1000" height="420" fill="url(#bg)"/>
+  <rect width="1000" height="420" fill="url(#grid)"/>
+  <text x="60" y="168" fill="#818cf8" font-size="16" font-weight="700" letter-spacing="3">BACKEND ESSENTIALS · PART 6</text>
+  <text x="60" y="226" fill="#ffffff" font-size="44" font-weight="800">Login Done Right</text>
+  <rect x="646" y="140" width="140" height="140" rx="28" fill="#f3f4f6"/><image x="676.8" y="170.8" width="78.4" height="78.4" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRUI1NDI0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXV0aDA8L3RpdGxlPjxwYXRoIGQ9Ik0yMS45OCA3LjQ0OEwxOS42MiAwSDQuMzQ3TDIuMDIgNy40NDhjLTEuMzUyIDQuMzEyLjAzIDkuMjA2IDMuODE1IDEyLjAxNUwxMi4wMDcgMjRsNi4xNTctNC41NTJjMy43NTUtMi44MSA1LjE4Mi03LjY4OCAzLjgxNS0xMi4wMTVsLTYuMTYgNC41OCAyLjM0MyA3LjQ1LTYuMTU3LTQuNTk3LTYuMTU4IDQuNTggMi4zNTgtNy40MzMtNi4xODgtNC41NSA3LjYzLS4wNDVMMTIuMDA4IDBsMi4zNTYgNy40MDQgNy42MTUuMDQ0eiIvPjwvc3ZnPg=="/>
+  <rect x="810" y="140" width="140" height="140" rx="28" fill="#f3f4f6"/><image x="840.8" y="170.8" width="78.4" height="78.4" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNEQ0RDREIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+S2V5Y2xvYWs8L3RpdGxlPjxwYXRoIGQ9Im0xOC43NDIgMS4xODItMTIuNDkzLjAwMkM0LjE1NSA0Ljc4NCAyLjA3OSA4LjM5MyAwIDEyLjAwMmMyLjA3MSAzLjYxMiA0LjE2MiA3LjIxNCA2LjI1MiAxMC44MTZsMTIuNDktLjAwNCAzLjA4OS01LjQwNGgyLjE1OHYtLjAwMkgyNEwyMy45OTYgNi41OWgtMi4xNjh6TTguMzI3IDQuNzkyaDIuMDgxbDEuMDQgMS44LTMuMTIgNS40MTMgMy4xMTcgNS40MDMtMS4wMzUgMS44MUg4LjMyN2EyMDQ3LjU2NiAyMDQ3LjU2NiAwIDAgMC00LjE2OC03LjIwNEM1LjU0NyA5LjYwNiA2LjkzNyA3LjIgOC4zMjcgNC43OTJabTYuMjQxIDAgMi4wODYuMDAzYzEuMzkzIDIuNDA1IDIuNzggNC44MTMgNC4xNjYgNy4yMjJsLTQuMTY3IDcuMmgtMi4wOGMtLjM4Mi0uNTYyLTEuMDM4LTEuODA4LTEuMDM4LTEuODA4bDMuMTIzLTUuNDA1LTMuMTI0LTUuNDEzeiIvPjwvc3ZnPg=="/>
+</svg>

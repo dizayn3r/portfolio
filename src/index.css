@@ -1,45 +1,86 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+/* Colours come from variables, so one class (bg-panel, text-ink…) works in both themes. */
+@theme inline {
+    --color-bg: var(--bg);
+    --color-panel: var(--panel);
+    --color-raised: var(--raised);
+    --color-line: var(--line);
+    --color-ink: var(--ink);
+    --color-mute: var(--mute);
+    --color-faint: var(--faint);
+    --color-signal: var(--signal);
+    --color-on-signal: var(--on-signal);
+    --font-sans: "Geist Variable", system-ui, sans-serif;
+    --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
 @layer base {
     :root {
-        --navbar-height: 4rem;
+        --bg: #f4f5f2;
+        --panel: #fcfcfb;
+        --raised: #e9ebe6;
+        --line: rgb(16 20 19 / 0.13);
+        --ink: #101413;
+        --mute: #47514e;
+        --faint: #626b68;
+        --signal: #056b4c;
+        --on-signal: #ffffff;
+        --iso-top: #ffffff;
+        --iso-left: #d5dad4;
+        --iso-right: #bcc3bc;
+        --grid: rgb(16 20 19 / 0.07);
+    }
+
+    html.dark {
+        --bg: #07090a;
+        --panel: #0c0f10;
+        --raised: #14181a;
+        --line: rgb(255 255 255 / 0.1);
+        --ink: #f0f3f1;
+        --mute: #a3adaa;
+        --faint: #7f8986;
+        --signal: #7cecc0;
+        --on-signal: #04110c;
+        --iso-top: #29312f;
+        --iso-left: #171c1b;
+        --iso-right: #0f1312;
+        --grid: rgb(255 255 255 / 0.045);
+        color-scheme: dark;
+    }
+
+    html,
+    body {
+        overflow-x: clip;
     }
 
     html {
         scroll-behavior: smooth;
-        scroll-padding-top: 5rem;
+        scroll-padding-top: 4.5rem;
     }
 
     body {
-        font-family: "Inter", system-ui, sans-serif;
+        font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        background-color: #ffffff;
-        color: #111827;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        background-color: var(--bg);
+        color: var(--ink);
     }
 
-    html.dark body {
-        background-color: #0f0f17;
-        color: #f9fafb;
+    button,
+    [role="button"] {
+        cursor: pointer;
     }
 
-    ::-webkit-scrollbar {
-        width: 4px;
-    }
-
-    ::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        background: #3b82f6;
-        border-radius: 2px;
+    :focus-visible {
+        outline: 2px solid var(--signal);
+        outline-offset: 3px;
     }
 
     ::selection {
-        background: rgba(59, 130, 246, 0.25);
+        background: var(--signal);
+        color: var(--on-signal);
     }
 
     .scrollbar-hide::-webkit-scrollbar {
@@ -47,47 +88,83 @@
     }
 
     .scrollbar-hide {
-        -ms-overflow-style: none;
         scrollbar-width: none;
     }
 }
 
-@layer utilities {
-    .section-pad {
-        @apply py-16 px-4;
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
     }
 
-    @media (min-width: 640px) {
-        .section-pad {
-            @apply px-6;
-        }
+    .label {
+        @apply font-mono text-xs text-faint;
     }
 
-    @media (min-width: 1024px) {
-        .section-pad {
-            @apply px-8;
-        }
+    .display {
+        @apply font-semibold tracking-[-0.045em] leading-[0.98] text-balance text-ink;
     }
 
-    .container-max {
-        @apply max-w-6xl mx-auto;
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 min-h-11 px-5 font-mono text-[13px] border border-line text-ink transition-colors duration-200 hover:border-signal hover:text-signal;
     }
 
-    .section-label {
-        @apply text-xs font-semibold tracking-widest uppercase text-blue-600 dark:text-blue-400 mb-2;
+    .btn-primary {
+        @apply bg-signal border-signal text-on-signal hover:bg-ink hover:border-ink hover:text-bg;
     }
 
-    .section-title {
-        @apply text-3xl font-bold text-gray-900 dark:text-white;
+    .grid-field {
+        background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 56px 56px;
+    }
+}
+
+/* Signals travelling along a wire. */
+.wire-flow {
+    stroke-dasharray: 10 150;
+    animation: wire 4.5s linear infinite;
+}
+
+.edge-flow {
+    stroke-dasharray: 5 5;
+    animation: edge 0.7s linear infinite;
+}
+
+/* Moves but never hides, so the first paint already shows the headline. */
+.rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes rise {
+    from { transform: translateY(20px); }
+}
+
+@keyframes wire {
+    to {
+        stroke-dashoffset: -160;
+    }
+}
+
+@keyframes edge {
+    to {
+        stroke-dashoffset: -10;
+    }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.28s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    @media (min-width: 640px) {
-        .section-title {
-            @apply text-4xl;
-        }
-    }
-
-    .card-base {
-        @apply bg-white dark:bg-[#1a1a2e] border border-gray-200 dark:border-white/8 rounded-2xl;
+    *,
+    ::before,
+    ::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
     }
 }

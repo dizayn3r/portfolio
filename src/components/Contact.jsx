@@ -1,159 +1,64 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Send, Github, Linkedin, Download, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
+import { Reveal } from "./ui";
+import { profile } from "../data/profile";
 
-const fadeLeft  = { hidden: { opacity: 0, x: -24 }, visible: { opacity: 1, x: 0, transition: { duration: 0.6 } } };
-const fadeRight = { hidden: { opacity: 0, x:  24 }, visible: { opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.1 } } };
+const field = "w-full border-0 border-b border-line bg-transparent px-0 py-3 text-ink placeholder:text-faint focus:border-signal focus:outline-none";
 
 export default function Contact() {
-    const [form, setForm] = useState({ name: "", email: "", message: "" });
-    const [sent, setSent]  = useState(false);
+    const [copied, setCopied] = useState(false);
 
-    const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+    const copy = async () => {
+        try {
+            await navigator.clipboard.writeText(profile.email);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            window.location.href = `mailto:${profile.email}`;
+        }
+    };
 
-    const handleSubmit = (e) => {
+    // There is no server behind this site, so the form opens the visitor's own mail app with the message ready.
+    const submit = (e) => {
         e.preventDefault();
-        const body = `${form.message}\n\nFrom: ${form.name} <${form.email}>`;
-        window.open(`mailto:skantin@sknt.in?subject=Portfolio Contact&body=${encodeURIComponent(body)}`);
-        setSent(true);
-        setTimeout(() => { setSent(false); setForm({ name: "", email: "", message: "" }); }, 4000);
+        const data = new FormData(e.currentTarget);
+        window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(`Hello from ${data.get("name")}`)}&body=${encodeURIComponent(data.get("message"))}`;
     };
 
     return (
-        <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-[#13131f]">
-            <div className="max-w-6xl mx-auto">
+        <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden border-t border-line py-24 sm:py-36">
+            <div className="grid-field absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_70%)]" />
+            <div className="wrap">
+                <Reveal>
+                    <h2 id="contact-title" className="display max-w-[17ch] text-[clamp(2.5rem,7vw,6.5rem)]">
+                        Have a challenging engineering problem? <span className="text-signal">Let's build something meaningful.</span>
+                    </h2>
+                </Reveal>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }} transition={{ duration: 0.5 }}
-                    className="text-center mb-14"
-                >
-                    <p className="text-xs font-semibold tracking-widest uppercase text-blue-600 dark:text-blue-400 mb-2">Contact</p>
-                    <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">Let's Work Together</h2>
-                    <p className="text-gray-400 text-sm mt-2 max-w-md mx-auto">
-                        Ready to bring your ideas to life? I'm always excited to work on interesting projects. Let's create something extraordinary together.
-                    </p>
-                </motion.div>
+                <div className="mt-16 grid gap-16 lg:grid-cols-2 lg:gap-24">
+                    <form onSubmit={submit}>
+                        <label htmlFor="name" className="label">Your name</label>
+                        <input id="name" name="name" autoComplete="name" required className={field} />
+                        <label htmlFor="message" className="label mt-8 block">What are you building?</label>
+                        <textarea id="message" name="message" rows={4} required className={`${field} resize-none`} />
+                        <button type="submit" className="btn btn-primary mt-8">Write the email</button>
+                        <p className="mt-3 text-sm text-faint">Opens your mail app with the message filled in.</p>
+                    </form>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-
-                    {/* Form */}
-                    <motion.form
-                        onSubmit={handleSubmit}
-                        initial="hidden" whileInView="visible" viewport={{ once: true }}
-                        variants={fadeLeft}
-                        className="bg-white dark:bg-[#1a1a2e] border border-gray-200 dark:border-white/8 rounded-2xl p-8 space-y-5"
-                    >
-                        <div>
-                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Name *</label>
-                            <input
-                                name="name" type="text" value={form.name}
-                                onChange={handleChange} required placeholder="Your name"
-                                className="w-full bg-gray-50 dark:bg-white/4 border border-gray-200 dark:border-white/8 rounded-xl px-4 py-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all duration-200"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Email *</label>
-                            <input
-                                name="email" type="email" value={form.email}
-                                onChange={handleChange} required placeholder="your@email.com"
-                                className="w-full bg-gray-50 dark:bg-white/4 border border-gray-200 dark:border-white/8 rounded-xl px-4 py-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all duration-200"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Message *</label>
-                            <textarea
-                                name="message" value={form.message} onChange={handleChange}
-                                required rows={5} placeholder="Tell me about your project or opportunity..."
-                                className="w-full bg-gray-50 dark:bg-white/4 border border-gray-200 dark:border-white/8 rounded-xl px-4 py-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all duration-200 resize-none"
-                            />
-                        </div>
-                        <button
-                            type="submit"
-                            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-blue-600/20"
-                        >
-                            {sent ? "Message sent! ✓" : (<>Send Message <span className="text-lg">→</span></>)}
-                        </button>
-                    </motion.form>
-
-                    {/* Info */}
-                    <motion.div
-                        initial="hidden" whileInView="visible" viewport={{ once: true }}
-                        variants={fadeRight}
-                        className="flex flex-col gap-6"
-                    >
-                        <div className="bg-white dark:bg-[#1a1a2e] border border-gray-200 dark:border-white/8 rounded-2xl p-6">
-                            <h3 className="text-base font-bold text-gray-900 dark:text-white mb-5">Or reach out directly</h3>
-                            <div className="space-y-4">
-                                {[
-                                    { icon: <Mail size={15} />,   label: "Email",    value: "skantin@sknt.in",                  href: "mailto:skantin@sknt.in"      },
-                                    { icon: <Phone size={15} />,  label: "Phone",    value: "+91 783 899 8914",                  href: "tel:+917838998914"            },
-                                    { icon: <MapPin size={15} />, label: "Location", value: "Ghaziabad, Uttar Pradesh, India",   href: null                          },
-                                ].map(({ icon, label, value, href }) => (
-                                    <div key={label} className="flex items-center gap-3">
-                                        <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 flex-shrink-0">
-                                            {icon}
-                                        </div>
-                                        <div>
-                                            <p className="text-xs text-gray-400">{label}</p>
-                                            {href ? (
-                                                <a href={href} className="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                                                    {value}
-                                                </a>
-                                            ) : (
-                                                <p className="text-sm font-medium text-gray-700 dark:text-gray-200">{value}</p>
-                                            )}
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="flex gap-3 mt-6">
-                                <a
-                                    href="mailto:skantin@sknt.in"
-                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors"
-                                >
-                                    <Mail size={13} /> Send Email
-                                </a>
-                                <a
-                                    href="/CV.pdf"
-                                    download
-                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white dark:bg-[#0f0f17] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 text-xs font-semibold transition-colors"
-                                >
-                                    <Download size={13} /> Download CV
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* Social links */}
-                        <div className="bg-white dark:bg-[#1a1a2e] border border-gray-200 dark:border-white/8 rounded-2xl p-6">
-                            <p className="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4">Find me on</p>
-                            <div className="flex flex-col gap-3">
-                                {[
-                                    { icon: <Github size={15} />,   href: "https://github.com/dizayn3r",           label: "GitHub",   sub: "github.com/dizayn3r"          },
-                                    { icon: <Linkedin size={15} />, href: "https://www.linkedin.com/in/skantin/",  label: "LinkedIn", sub: "linkedin.com/in/skantin"       },
-                                    { icon: <ExternalLink size={15}/>, href: "https://sknt.in",                    label: "Website",  sub: "sknt.in"                       },
-                                ].map((s) => (
-                                    <a
-                                        key={s.label}
-                                        href={s.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 dark:border-white/6 hover:border-blue-200 dark:hover:border-blue-500/20 hover:bg-blue-50 dark:hover:bg-blue-500/5 transition-all duration-200 group"
-                                    >
-                                        <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                                            {s.icon}
-                                        </div>
-                                        <div>
-                                            <p className="text-sm font-semibold text-gray-700 dark:text-gray-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{s.label}</p>
-                                            <p className="text-xs text-gray-400">{s.sub}</p>
-                                        </div>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-                    </motion.div>
-
+                    <ul className="self-start border-t border-line">
+                        <li className="flex items-center justify-between gap-4 border-b border-line py-5">
+                            <a href={`mailto:${profile.email}`} className="min-w-0 break-words text-xl font-medium hover:text-signal sm:text-2xl">{profile.email}</a>
+                            <button onClick={copy} aria-label={copied ? "Email address copied" : "Copy email address"} className="btn px-3.5">{copied ? <Check size={16} /> : <Copy size={16} />}</button>
+                        </li>
+                        {[["LinkedIn", profile.linkedin], ["GitHub", profile.github]].map(([name, href]) => (
+                            <li key={name} className="border-b border-line">
+                                <a href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between py-5 text-xl font-medium hover:text-signal sm:text-2xl">{name} <ArrowUpRight aria-hidden="true" className="text-faint transition-colors group-hover:text-signal" /></a>
+                            </li>
+                        ))}
+                        <li className="border-b border-line">
+                            <a href={profile.resume} download className="group flex items-center justify-between py-5 text-xl font-medium hover:text-signal sm:text-2xl">Download resume <Download aria-hidden="true" className="text-faint transition-colors group-hover:text-signal" /></a>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
