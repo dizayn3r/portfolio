@@ -6,7 +6,7 @@ export AWS_PROFILE=personal AWS_REGION=ap-south-1 AWS_PAGER=""
 ACCOUNT=975050097643
 BUCKET=sknt.in-site-origin
 DISTRIBUTION=ESWSNCULAF6KB
-SITE=https://d2y1cqscmeh4r0.cloudfront.net
+SITE=https://sknt.in
 
 cd "$(dirname "$0")/.."
 if [ "$(aws sts get-caller-identity --query Account --output text)" != "$ACCOUNT" ]; then
