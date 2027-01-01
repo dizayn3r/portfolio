@@ -1,7 +1,7 @@
 // Every contact detail and headline number on the site comes from here.
 export const profile = {
     name: "Shashi Kant",
-    email: "skantin@sknt.in",
+    email: "skantin21@gmail.com",
     linkedin: "https://www.linkedin.com/in/skantin/",
     github: "https://github.com/dizayn3r",
     dev: "https://dev.to/skntin",
@@ -11,7 +11,7 @@ export const profile = {
 };
 
 export const metrics = [
-    { value: "5+", label: "years in software", note: "Junior developer to tech lead" },
+    { value: "6+", label: "years in software", note: "Junior developer to tech lead" },
     { value: "6", label: "people in my team", note: "Flutter, Node.js and QA, including me" },
     { value: "4", label: "projects led", note: "Running at the same time" },
 ];

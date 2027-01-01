@@ -1,7 +1,8 @@
 // Builds public/Shashi-Kant-Resume.pdf from the same data as the site: node scripts/build-resume.mjs
+// For a copy to send with applications, set RESUME_EMAIL and RESUME_PHONE: it goes to private/, which git ignores.
 // Needs Google Chrome. Set CHROME to its path if it isn't in the usual macOS place.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { metrics, profile } from "../src/data/profile.js";
@@ -10,6 +11,9 @@ import { caseStudies } from "../src/data/projects.js";
 import { layers } from "../src/data/stack.js";
 
 const chrome = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const email = process.env.RESUME_EMAIL ?? profile.email;
+const phone = process.env.RESUME_PHONE;
+const isPrivate = Boolean(process.env.RESUME_EMAIL || phone);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 
@@ -22,7 +26,7 @@ h3{font-size:10pt}.row{display:flex;justify-content:space-between;gap:12pt}.row 
 section.item{break-inside:avoid;margin-bottom:6.5pt}ul{padding-left:12pt;margin-top:2pt}p.sub{color:#4b5652}
 table{border-collapse:collapse}td{vertical-align:top;padding:1.2pt 0}td:first-child{font-weight:600;padding-right:14pt;white-space:nowrap}
 </style><h1>${profile.name}</h1><p class="role">Tech Lead: mobile engineering, full-stack development, engineering leadership</p>
-<p class="contact">${profile.location} &nbsp; <a href="mailto:${profile.email}">${profile.email}</a> &nbsp; <a href="${profile.linkedin}">linkedin.com/in/skantin</a> &nbsp; <a href="${profile.github}">github.com/dizayn3r</a></p>
+<p class="contact">${profile.location} &nbsp; <a href="mailto:${email}">${email}</a> &nbsp; ${phone ? `<a href="tel:${phone.replace(/\s/g, "")}">${phone}</a> &nbsp; ` : ""}<a href="${profile.linkedin}">linkedin.com/in/skantin</a> &nbsp; <a href="${profile.github}">github.com/dizayn3r</a></p>
 <h2>Summary</h2><p>Tech Lead with ${metrics[0].value} years in software, leading a team of ${metrics[1].value} and ${metrics[2].value} projects. Strong in Flutter and mobile architecture, with backend experience in Node.js and Django, and hands-on responsibility for AWS, CI/CD, monitoring and production releases.</p>
 <h2>Experience</h2>${roles.map((r) => `<section class="item"><div class="row"><h3>${esc(r.title)}</h3><span>${r.period}</span></div><p class="sub">${esc(r.company)}</p>${list(r.did)}</section>`).join("")}
 <h2>Selected projects</h2>${caseStudies.map((c) => `<section class="item"><div class="row"><h3>${c.name}</h3><span>${c.role}, ${c.since}</span></div><p>${esc(c.kind)}. ${esc(c.line)}</p><p class="sub">${c.stack.join(", ")}</p></section>`).join("")}
@@ -30,7 +34,9 @@ table{border-collapse:collapse}td{vertical-align:top;padding:1.2pt 0}td:first-ch
 <h2>Training and education</h2><table>${credentials.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.by)}, ${c.date}</td></tr>`).join("")}</table></html>`;
 
 const page = join(mkdtempSync(join(tmpdir(), "resume-")), "resume.html");
-const out = resolve(import.meta.dirname, "../public", profile.resume.slice(1));
+const dir = resolve(import.meta.dirname, isPrivate ? "../private" : "../public");
+mkdirSync(dir, { recursive: true });
+const out = join(dir, profile.resume.slice(1));
 writeFileSync(page, html);
 execFileSync(chrome, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${out}`, `file://${page}`], { stdio: "ignore" });
 console.log("Wrote", out);
