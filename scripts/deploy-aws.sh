@@ -2,7 +2,9 @@
 # Builds the site and publishes it to S3 and CloudFront: ./scripts/deploy-aws.sh
 # Sign in first: aws login --profile personal --region ap-south-1
 set -euo pipefail
-export AWS_PROFILE=personal AWS_REGION=ap-south-1 AWS_PAGER=""
+export AWS_REGION=ap-south-1 AWS_PAGER=""
+# GitHub Actions signs in with its own role, so the local profile is only used outside it.
+if [ -z "${GITHUB_ACTIONS:-}" ]; then export AWS_PROFILE=personal; fi
 ACCOUNT=975050097643
 BUCKET=sknt.in-site-origin
 DISTRIBUTION=ESWSNCULAF6KB
@@ -10,7 +12,7 @@ SITE=https://sknt.in
 
 cd "$(dirname "$0")/.."
 if [ "$(aws sts get-caller-identity --query Account --output text)" != "$ACCOUNT" ]; then
-  echo "Profile '$AWS_PROFILE' is not signed in to account $ACCOUNT." >&2
+  echo "Not signed in to AWS account $ACCOUNT." >&2
   exit 1
 fi
 
